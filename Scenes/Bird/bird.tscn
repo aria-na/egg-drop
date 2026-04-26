@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://mv14sfiykd1p"]
+
+[ext_resource type="Script" uid="uid://daiyrk2oirqtb" path="res://Scenes/Bird/bird.gd" id="1_20rfr"]
+[ext_resource type="Texture2D" uid="uid://dhkqfn5src1bk" path="res://Assets/bird.png" id="1_bdvsx"]
+
+[node name="Bird" type="Node2D" unique_id=165248764]
+script = ExtResource("1_20rfr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1288171258]
+scale = Vector2(0.099702366, 0.09052579)
+texture = ExtResource("1_bdvsx")
+
+[node name="DropPoint" type="Marker2D" parent="." unique_id=2012984273]
+position = Vector2(0, 20)

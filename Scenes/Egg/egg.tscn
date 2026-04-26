@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://x7cdvoq6nw3t"]
+
+[ext_resource type="Texture2D" uid="uid://bbc5ovevshx3a" path="res://Assets/egg.png" id="1_hboic"]
+[ext_resource type="Script" uid="uid://bv5y4rug80xxw" path="res://Scenes/Egg/egg.gd" id="1_r8mxe"]
+[ext_resource type="Texture2D" uid="uid://p4jlm524pd0o" path="res://Assets/broken-egg.png" id="2_r8mxe"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_r8mxe"]
+friction = 0.0
+bounce = 0.2
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6jct"]
+radius = 36.0
+height = 78.0
+
+[node name="Egg" type="RigidBody2D" unique_id=1954474487 groups=["eggs"]]
+physics_material_override = SubResource("PhysicsMaterial_r8mxe")
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 3
+script = ExtResource("1_r8mxe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1388008715]
+scale = Vector2(0.08314733, 0.06023686)
+texture = ExtResource("1_hboic")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=415682677]
+position = Vector2(-2, 7)
+shape = SubResource("CapsuleShape2D_g6jct")
+
+[node name="BrokenEggSprite" type="Sprite2D" parent="." unique_id=941283571]
+visible = false
+position = Vector2(0.99999994, 28.000002)
+rotation = 0.02774582
+scale = Vector2(0.06207234, 0.06818183)
+texture = ExtResource("2_r8mxe")

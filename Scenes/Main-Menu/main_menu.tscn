@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bulk7ijrm34y5"]
+
+[ext_resource type="Texture2D" uid="uid://ygxcorfwarb2" path="res://Assets/title.png" id="1_2o2cy"]
+[ext_resource type="Script" uid="uid://bbh4mo4fxqykw" path="res://Scenes/Main-Menu/main_menu.gd" id="1_jeqfq"]
+
+[sub_resource type="SystemFont" id="SystemFont_jeqfq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b5kgk"]
+bg_color = Color(0.011764706, 0.35686275, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="MainMenu" type="Control" unique_id=2029869565]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jeqfq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=844656665]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameTitle" type="TextureRect" parent="." unique_id=2112395714]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -338.5
+offset_top = -206.0
+offset_right = 338.5
+offset_bottom = 206.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_2o2cy")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="StartButton" type="Button" parent="." unique_id=2138440595]
+layout_mode = 1
+offset_left = 250.0
+offset_top = 774.0
+offset_right = 471.0
+offset_bottom = 831.0
+theme_override_colors/font_color = Color(0.32156864, 0.654902, 0.08627451, 1)
+theme_override_fonts/font = SubResource("SystemFont_jeqfq")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_b5kgk")
+text = "START GAME"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]

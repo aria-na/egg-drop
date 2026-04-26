@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://bpcw7ww7d8cxm"]
+
+[ext_resource type="Script" uid="uid://bu0685b0aab5k" path="res://Scenes/Game-World/game_world.gd" id="1_16625"]
+[ext_resource type="Texture2D" uid="uid://c3j464msgopfo" path="res://Assets/ground.png" id="1_jw0ix"]
+[ext_resource type="Texture2D" uid="uid://cg3u37tth6w01" path="res://Assets/nest.png" id="2_16625"]
+[ext_resource type="PackedScene" uid="uid://mv14sfiykd1p" path="res://Scenes/Bird/bird.tscn" id="3_853j5"]
+[ext_resource type="AudioStream" uid="uid://cecn6pmu4rrit" path="res://Sounds/game-loop.mp3" id="5_xnohk"]
+[ext_resource type="AudioStream" uid="uid://cuqokq00fsuyb" path="res://Sounds/egg-stacking.mp3" id="6_tbovj"]
+[ext_resource type="AudioStream" uid="uid://we4dkweeb0qt" path="res://Sounds/game-over.mp3" id="7_17jsa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ojh4"]
+size = Vector2(722, 209)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16625"]
+size = Vector2(3, 1282)
+
+[sub_resource type="FontFile" id="FontFile_xnohk"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/25/0/ascent = 0.0
+cache/0/25/0/descent = 0.0
+cache/0/25/0/underline_position = 0.0
+cache/0/25/0/underline_thickness = 0.0
+cache/0/25/0/scale = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16625"]
+bg_color = Color(0.011764706, 0.35686275, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="GameWorld" type="Node2D" unique_id=1639213570]
+script = ExtResource("1_16625")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1146740124 groups=["floor"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=952145125]
+position = Vector2(353.75003, 1099)
+scale = Vector2(0.3942871, 0.43359375)
+texture = ExtResource("1_jw0ix")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=522957437]
+position = Vector2(359, 1174.5)
+shape = SubResource("RectangleShape2D_1ojh4")
+
+[node name="Nest" type="StaticBody2D" parent="." unique_id=1519993124 groups=["stack_target"]]
+position = Vector2(360, 960)
+scale = Vector2(0.12833919, 0.13684474)
+
+[node name="Sprite2D" type="Sprite2D" parent="Nest" unique_id=1595526792]
+position = Vector2(-0.0002374649, 460.37534)
+rotation = -0.0014529176
+scale = Vector2(0.75434333, 1)
+texture = ExtResource("2_16625")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Nest" unique_id=530479911]
+position = Vector2(101.2938, -0.00041866302)
+polygon = PackedVector2Array(-420.76025, 343.4546, -483.09497, 379.99268, -506.4707, 445.76025, -514.26245, 489.60596, -483.09497, 526.14355, -490.88696, 584.604, -459.71948, 606.52637, -459.71948, 643.06445, -436.344, 650.3721, -436.344, 672.29443, -412.96826, 701.5249, -335.0498, 774.6001, -280.50684, 774.6001, -280.50684, 803.83057, 46.750977, 803.83057, 46.750977, 774.6001, 116.877686, 774.6001, 116.877686, 738.0625, 163.62866, 738.0625, 202.58789, 679.60205, 210.37988, 643.06445, 233.75537, 643.06445, 241.54736, 606.52637, 272.7146, 555.37354, 280.5066, 445.76025, 303.88208, 431.1455, 303.88208, 401.91504, 280.5066, 401.91504, 280.5066, 343.4546, 233.75537, 343.4546, 233.75537, 401.91504, 210.37988, 401.91504, 202.58789, 372.68506, 124.66943, 372.68506, 124.66943, 401.91504, 101.293945, 409.22266, 93.50195, 431.1455, 31.167236, 431.1455, 23.375488, 467.6831, -0.00024414063, 474.99072, -7.791992, 438.45313, -38.959473, 438.45313, -54.543213, 401.91504, -109.08618, 409.22266, -109.08618, 438.45313, -187.00464, 445.76025, -187.00464, 474.99072, -233.75586, 474.99072, -241.5476, 445.76025, -319.46606, 438.45313, -335.0498, 409.22266, -374.00903, 409.22266, -381.80103, 343.4546)
+
+[node name="Bird" parent="." unique_id=165248764 instance=ExtResource("3_853j5")]
+position = Vector2(-1, 185)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1924490359]
+position = Vector2(359, 641)
+
+[node name="Invisible walls" type="StaticBody2D" parent="Camera2D" unique_id=1708365108]
+
+[node name="LeftWall" type="CollisionShape2D" parent="Camera2D/Invisible walls" unique_id=1039583263]
+position = Vector2(-357.5, -1)
+shape = SubResource("RectangleShape2D_16625")
+
+[node name="RightWall" type="CollisionShape2D" parent="Camera2D/Invisible walls" unique_id=1113110453]
+position = Vector2(360, 0)
+shape = SubResource("RectangleShape2D_16625")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=497577857]
+
+[node name="HUD" type="VBoxContainer" parent="CanvasLayer" unique_id=1185346037]
+offset_left = 18.0
+offset_top = 15.0
+offset_right = 58.0
+offset_bottom = 65.0
+
+[node name="HighScoreHUD" type="Label" parent="CanvasLayer/HUD" unique_id=2115566781]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="Score" type="Label" parent="CanvasLayer/HUD" unique_id=440441137]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="GameOverScreen" type="VBoxContainer" parent="CanvasLayer" unique_id=1835273549]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -65.5
+offset_right = 150.0
+offset_bottom = 65.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverText" type="Label" parent="CanvasLayer/GameOverScreen" unique_id=1561630454]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "GAME OVER!"
+
+[node name="FinalHighScoreText" type="Label" parent="CanvasLayer/GameOverScreen" unique_id=1480123169]
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/GameOverScreen" unique_id=1168133454]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32156864, 0.654902, 0.08627451, 1)
+theme_override_fonts/font = SubResource("FontFile_xnohk")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_16625")
+text = "RESTART GAME"
+
+[node name="MusicLoop" type="AudioStreamPlayer" parent="." unique_id=2102736083]
+stream = ExtResource("5_xnohk")
+volume_db = 10.0
+
+[node name="StackSound" type="AudioStreamPlayer" parent="." unique_id=847890528]
+stream = ExtResource("6_tbovj")
+volume_db = 3.0
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=1417222507]
+stream = ExtResource("7_17jsa")
+volume_db = 20.0
+
+[connection signal="pressed" from="CanvasLayer/GameOverScreen/RestartButton" to="." method="_on_restart_button_pressed"]
